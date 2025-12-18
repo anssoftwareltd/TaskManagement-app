@@ -1,0 +1,66 @@
+@inject ILocalizationService Localization
+
+@*
+    User creation/editing dialog
+    Modal form for administrators to add or edit users
+    Validates input including email format
+*@
+
+<MudDialog>
+    <DialogContent>
+        <MudForm @ref="_form" @bind-IsValid="@_isValid">
+            @* Username - Required *@
+            <MudTextField @bind-Value="_userDto.Username"
+                          Label="@Localization.GetString(ResourceKeys.Username)"
+                          Required="true"
+                          RequiredError="Username is required"
+                          Class="mb-3" />
+
+            @* Email - Required with validation *@
+            <MudTextField @bind-Value="_userDto.Email"
+                          Label="@Localization.GetString(ResourceKeys.Email)"
+                          Required="true"
+                          RequiredError="Email is required"
+                          Validation="@(new Func<string, string?>(ValidateEmail))"
+                          Class="mb-3" />
+
+            @* Full Name - Required *@
+            <MudTextField @bind-Value="_userDto.FullName"
+                          Label="@Localization.GetString(ResourceKeys.FullName)"
+                          Required="true"
+                          RequiredError="Full name is required"
+                          Class="mb-3" />
+
+            @* Role dropdown *@
+            <MudSelect @bind-Value="_userDto.Role"
+                       Label="@Localization.GetString(ResourceKeys.Role)"
+                       Required="true"
+                       Class="mb-3">
+                @foreach (UserRole role in Enum.GetValues(typeof(UserRole)))
+                {
+                    <MudSelectItem Value="@role">@role.ToString()</MudSelectItem>
+                }
+            </MudSelect>
+
+            @* Active status toggle *@
+            <MudSwitch T="Boolean" @bind-Checked="_userDto.IsActive"
+                       Label="@Localization.GetString(ResourceKeys.Active)"
+                       Color="Color.Primary"
+                       Class="mb-3" />
+        </MudForm>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Cancel">
+            @Localization.GetString(ResourceKeys.Cancel)
+        </MudButton>
+        <MudButton Color="Color.Primary"
+                   Variant="Variant.Filled"
+                   OnClick="Save"
+                   Disabled="!_isValid">
+            @Localization.GetString(ResourceKeys.Save)
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+

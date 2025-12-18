@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "email": "admin@taskmanager.com",
+    "fullName": "Administrator",
+    "role": 1,
+    "isActive": true,
+    "createdDate": "2025-01-01T00:00:00",
+    "lastLoginDate": null
+  },
+  {
+    "id": 2,
+    "username": "john.doe",
+    "email": "john.doe@company.com",
+    "fullName": "John Doe",
+    "role": 0,
+    "isActive": true,
+    "createdDate": "2025-01-02T00:00:00",
+    "lastLoginDate": null
+  },
+  {
+    "id": 3,
+    "username": "jane.smith",
+    "email": "jane.smith@company.com",
+    "fullName": "Jane Smith",
+    "role": 0,
+    "isActive": true,
+    "createdDate": "2025-01-02T00:00:00",
+    "lastLoginDate": null
+  },
+  {
+    "id": 4,
+    "username": "bob.johnson",
+    "email": "bob.johnson@company.com",
+    "fullName": "Bob Johnson",
+    "role": 0,
+    "isActive": true,
+    "createdDate": "2025-01-03T00:00:00",
+    "lastLoginDate": null
+  }
+]

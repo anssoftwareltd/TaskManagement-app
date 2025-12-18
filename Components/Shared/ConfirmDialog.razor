@@ -1,0 +1,28 @@
+@inject ILocalizationService Localization
+
+@*
+    Confirmation dialog for destructive actions
+    Shows a message and Cancel/Delete buttons
+    Returns DialogResult indicating user's choice
+*@
+
+<MudDialog>
+    <DialogContent>
+        <MudText>@ContentText</MudText>
+    </DialogContent>
+    <DialogActions>
+        @* Cancel button - closes dialog without action *@
+        <MudButton OnClick="Cancel">
+            @Localization.GetString(ResourceKeys.Cancel)
+        </MudButton>
+
+        @* Delete button - confirms the action *@
+        <MudButton Color="Color.Error"
+                   Variant="Variant.Filled"
+                   OnClick="Confirm">
+            @Localization.GetString(ResourceKeys.Delete)
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+

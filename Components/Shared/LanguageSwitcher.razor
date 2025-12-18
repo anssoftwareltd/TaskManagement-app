@@ -1,0 +1,36 @@
+@inject ILocalizationService Localization
+@inject NavigationManager Navigation
+
+@*
+    Language switcher component
+    Displays a dropdown menu to select application language
+    Uses localization service to change culture
+    Requires page reload to apply changes (Blazor WebAssembly limitation)
+*@
+<p>@Localization.CurrentCulture.Name</p>
+<MudMenu Icon="@Icons.Material.Filled.Language"
+         Color="Color.Inherit"
+         AnchorOrigin="Origin.BottomRight"
+         TransformOrigin="Origin.TopRight">
+    @* Display each supported culture as a menu item *@
+    @foreach (var culture in Localization.SupportedCultures)
+    {
+        <MudMenuItem OnClick="@(() => ChangeCulture(culture.Name))">
+            @* Show native name (e.g., "English" for en-US, "Nederlands" for nl-NL) *@
+            <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
+                @* Current language indicator *@
+                @if (culture.Name == Localization.CurrentCulture.Name)
+                {
+                    <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" />
+                }
+                else
+                {
+                    <div style="width: 20px;"></div>
+                }
+                <MudText>@culture.NativeName</MudText>
+            </MudStack>
+        </MudMenuItem>
+    }
+</MudMenu>
+
+

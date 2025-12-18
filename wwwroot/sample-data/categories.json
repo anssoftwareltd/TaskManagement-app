@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Development",
+    "color": "#2196F3",
+    "description": "Software development tasks"
+  },
+  {
+    "id": 2,
+    "name": "Design",
+    "color": "#9C27B0",
+    "description": "UI/UX design tasks"
+  },
+  {
+    "id": 3,
+    "name": "Testing",
+    "color": "#4CAF50",
+    "description": "Quality assurance and testing"
+  },
+  {
+    "id": 4,
+    "name": "Documentation",
+    "color": "#FF9800",
+    "description": "Documentation and knowledge base"
+  },
+  {
+    "id": 5,
+    "name": "Meeting",
+    "color": "#F44336",
+    "description": "Meetings and discussions"
+  },
+  {
+    "id": 6,
+    "name": "Research",
+    "color": "#00BCD4",
+    "description": "Research and investigation"
+  }
+]

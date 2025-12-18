@@ -1,0 +1,120 @@
+@page "/"
+@inject ITaskService TaskService
+@inject ILocalizationService Localization
+@inject AuthenticationState AuthState
+@inject NavigationManager Navigation
+
+@*
+    Dashboard page showing task statistics and recent activity
+    Displays summary cards and recent tasks table
+    Available to all users - shows personalized data
+*@
+
+<PageTitle>@Localization.GetString(ResourceKeys.Dashboard)</PageTitle>
+
+@if (_currentUser == null)
+{
+    @* Not logged in - show login prompt *@
+    <MudAlert Severity="Severity.Warning">
+        @Localization.GetString(ResourceKeys.PleaseLogin)
+        <MudLink Href="/login">@Localization.GetString(ResourceKeys.Login)</MudLink>
+    </MudAlert>
+}
+else
+{
+    @* Welcome message *@
+    <MudText Typo="Typo.h4" Class="mb-4">
+        @Localization.GetString(ResourceKeys.WelcomeBack), @_currentUser.FullName!
+    </MudText>
+
+    @* Statistics Cards *@
+    <MudGrid Class="mb-4">
+        @* Total Tasks *@
+        <MudItem xs="12" sm="6" md="3">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <MudText Typo="Typo.h6" Color="Color.Primary">
+                        @Localization.GetString(ResourceKeys.TotalTasks)
+                    </MudText>
+                    <MudText Typo="Typo.h3">@_totalTasks</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        @* In Progress Tasks *@
+        <MudItem xs="12" sm="6" md="3">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <MudText Typo="Typo.h6" Color="Color.Warning">
+                        @Localization.GetString(ResourceKeys.InProgressTasks)
+                    </MudText>
+                    <MudText Typo="Typo.h3">@_inProgressTasks</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        @* Completed Tasks *@
+        <MudItem xs="12" sm="6" md="3">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <MudText Typo="Typo.h6" Color="Color.Success">
+                        @Localization.GetString(ResourceKeys.CompletedTasks)
+                    </MudText>
+                    <MudText Typo="Typo.h3">@_completedTasks</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+
+        @* Overdue Tasks *@
+        <MudItem xs="12" sm="6" md="3">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <MudText Typo="Typo.h6" Color="Color.Error">
+                        @Localization.GetString(ResourceKeys.OverdueTasks)
+                    </MudText>
+                    <MudText Typo="Typo.h3">@_overdueTasks</MudText>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+
+    @* Recent Tasks Table *@
+    <MudText Typo="Typo.h5" Class="mb-2">
+        @Localization.GetString(ResourceKeys.RecentTasks)
+    </MudText>
+
+    <MudTable Items="@_recentTasks" Hover="true" Dense="true" Striped="true" Elevation="2">
+        <HeaderContent>
+            <MudTh>@Localization.GetString(ResourceKeys.Title)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Status)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Priority)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.DueDate)</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Title">@context.Title</MudTd>
+            <MudTd DataLabel="Status">
+                <MudChip T="String" Size="Size.Small" Color="@GetStatusColor(context.Status)">
+                    @context.Status
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Priority">
+                <MudChip T="String" Size="Size.Small" Color="@GetPriorityColor(context.Priority)">
+                    @context.Priority
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Due Date">
+                @(context.DueDate?.ToString("MMM dd, yyyy") ?? Localization.GetString(ResourceKeys.NoDueDate))
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+
+    @* View All Tasks Link *@
+    <MudButton Variant="Variant.Filled"
+               Color="Color.Primary"
+               Href="/tasks"
+               Class="mt-4">
+        @Localization.GetString(ResourceKeys.ViewAllTasks)
+    </MudButton>
+}
+
+

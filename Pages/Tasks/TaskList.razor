@@ -1,0 +1,139 @@
+@page "/tasks"
+@inject ITaskService TaskService
+@inject ILocalizationService Localization
+@inject AuthenticationState AuthState
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+@*
+    Task list page for regular users
+    Shows tasks created by or assigned to current user
+    Provides search, filter, and CRUD operations
+*@
+
+<PageTitle>@Localization.GetString(ResourceKeys.MyTasks)</PageTitle>
+
+@if (_currentUser == null)
+{
+    <MudAlert Severity="Severity.Warning">
+        @Localization.GetString(ResourceKeys.PleaseLogin)
+        <MudLink Href="/login">@Localization.GetString(ResourceKeys.Login)</MudLink>
+    </MudAlert>
+}
+else
+{
+    @* Page header with Add Task button *@
+    <div class="d-flex justify-space-between align-center mb-4">
+        <MudText Typo="Typo.h4">@Localization.GetString(ResourceKeys.MyTasks)</MudText>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.Add"
+                   OnClick="OpenAddTaskDialog">
+            @Localization.GetString(ResourceKeys.AddTask)
+        </MudButton>
+    </div>
+
+    @* Search Bar *@
+    <SearchBar SearchTerm="@_searchTerm"
+               SearchTermChanged="@((value) => _searchTerm = value)"
+               OnSearchTriggered="SearchTasks" />
+
+    @* Filter controls *@
+    <MudGrid Class="mb-4">
+        <MudItem xs="12" sm="4">
+            <MudSelect @bind-Value="_filterStatus"
+                       Label="@Localization.GetString(ResourceKeys.FilterByStatus)"
+                       Clearable="true"
+                       OnClearButtonClick="ClearFilters">
+                @foreach (Models.Domain.Enums.TaskStatus status in Enum.GetValues(typeof(Models.Domain.Enums.TaskStatus)))
+                {
+                    <MudSelectItem Value="@((Models.Domain.Enums.TaskStatus?)status)">@status</MudSelectItem>
+                }
+            </MudSelect>
+        </MudItem>
+
+        <MudItem xs="12" sm="4">
+            <MudSelect @bind-Value="_filterPriority"
+                       Label="@Localization.GetString(ResourceKeys.FilterByPriority)"
+                       Clearable="true"
+                       OnClearButtonClick="ClearFilters">
+                @foreach (Priority priority in Enum.GetValues(typeof(Priority)))
+                {
+                    <MudSelectItem Value="@((Priority?)priority)">@priority</MudSelectItem>
+                }
+            </MudSelect>
+        </MudItem>
+
+        <MudItem xs="12" sm="4">
+            <MudButton Variant="Variant.Outlined" OnClick="ApplyFilters" FullWidth="true">
+                @Localization.GetString(ResourceKeys.ApplyFilters)
+            </MudButton>
+        </MudItem>
+    </MudGrid>
+
+    @* Tasks Table *@
+    <MudTable Items="@_filteredTasks"
+              Hover="true"
+              Breakpoint="Breakpoint.Sm"
+              Loading="@_loading"
+              LoadingProgressColor="Color.Primary"
+              Elevation="2">
+        <HeaderContent>
+            <MudTh>@Localization.GetString(ResourceKeys.Title)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Category)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Priority)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Status)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.DueDate)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.AssignedTo)</MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Title">@context.Title</MudTd>
+            <MudTd DataLabel="Category">
+                @if (context.Category != null)
+                {
+                    <MudChip T="String" Size="Size.Small" Style="@($"background-color: {context.Category.Color}; color: white;")">
+                        @context.Category.Name
+                    </MudChip>
+                }
+            </MudTd>
+            <MudTd DataLabel="Priority">
+                <MudChip T="String" Size="Size.Small" Color="@GetPriorityColor(context.Priority)">
+                    @context.Priority
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Status">
+                <MudChip T="String" Size="Size.Small" Color="@GetStatusColor(context.Status)">
+                    @context.Status
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Due Date">
+                @if (context.DueDate.HasValue)
+                {
+                    var isOverdue = context.DueDate.Value < DateTime.Now && context.Status != Models.Domain.Enums.TaskStatus.Completed;
+                    <MudText Color="@(isOverdue ? Color.Error : Color.Default)">
+                        @context.DueDate.Value.ToString("MMM dd, yyyy")
+                    </MudText>
+                }
+                else
+                {
+                    <MudText>@Localization.GetString(ResourceKeys.NoDueDate)</MudText>
+                }
+            </MudTd>
+            <MudTd DataLabel="Assigned To">
+                @(context.AssignedTo?.FullName ?? Localization.GetString(ResourceKeys.Unassigned))
+            </MudTd>
+            <MudTd DataLabel="Actions">
+                <MudIconButton Icon="@Icons.Material.Filled.Edit"
+                               Size="Size.Small"
+                               OnClick="@(() => OpenEditTaskDialog(context))" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                               Size="Size.Small"
+                               Color="Color.Error"
+                               OnClick="@(() => DeleteTask(context))" />
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+}
+
+

@@ -1,0 +1,67 @@
+@inject AuthenticationState AuthState
+@inject ILocalizationService Localization
+@implements IDisposable
+
+@*
+    Navigation menu with role-based access control
+    Shows different menu items based on user role:
+    - All users: Dashboard, My Tasks
+    - Administrators: Additional admin menu group with All Tasks and User Management
+
+    Uses MudBlazor navigation components:
+    - MudNavMenu: Container for navigation items
+    - MudNavLink: Individual navigation links
+    - MudNavGroup: Collapsible group of links (for admin section)
+*@
+
+<MudNavMenu>
+    @* Dashboard - Available to all users *@
+    <MudNavLink Href="/"
+                Match="NavLinkMatch.All"
+                Icon="@Icons.Material.Filled.Dashboard">
+        @Localization.GetString(ResourceKeys.Dashboard)
+    </MudNavLink>
+
+    @* My Tasks - Available to all authenticated users *@
+    @if (_isAuthenticated)
+    {
+        <MudNavLink Href="/tasks"
+                    Icon="@Icons.Material.Filled.Assignment">
+            @Localization.GetString(ResourceKeys.MyTasks)
+        </MudNavLink>
+    }
+
+    @* Administration Section - Only for administrators *@
+    @if (_isAdmin)
+    {
+        <MudDivider Class="my-2" />
+
+        <MudNavGroup Title="@Localization.GetString(ResourceKeys.Administration)"
+                     Icon="@Icons.Material.Filled.AdminPanelSettings"
+                     Expanded="false">
+            @* All Tasks - Admin can see all users' tasks *@
+            <MudNavLink Href="/admin/tasks"
+                        Icon="@Icons.Material.Filled.AssignmentInd">
+                @Localization.GetString(ResourceKeys.AllTasks)
+            </MudNavLink>
+
+            @* User Management - Admin can manage users *@
+            <MudNavLink Href="/admin/users"
+                        Icon="@Icons.Material.Filled.People">
+                @Localization.GetString(ResourceKeys.UserManagement)
+            </MudNavLink>
+        </MudNavGroup>
+    }
+
+    @* Login Link - Only shown when not authenticated *@
+    @if (!_isAuthenticated)
+    {
+        <MudDivider Class="my-2" />
+        <MudNavLink Href="/login"
+                    Icon="@Icons.Material.Filled.Login">
+            @Localization.GetString(ResourceKeys.Login)
+        </MudNavLink>
+    }
+</MudNavMenu>
+
+

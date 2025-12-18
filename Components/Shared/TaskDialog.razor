@@ -1,0 +1,96 @@
+@inject ILocalizationService Localization
+@inject ITaskService TaskService
+@inject IUserService UserService
+
+@*
+    Task creation/editing dialog
+    Modal form for adding new tasks or editing existing ones
+    Loads categories and users for dropdowns
+    Validates input and saves via TaskService
+*@
+
+<MudDialog>
+    <DialogContent>
+        <MudForm @ref="_form" @bind-IsValid="@_isValid">
+            @* Title - Required field *@
+            <MudTextField @bind-Value="_taskDto.Title"
+                          Label="@Localization.GetString(ResourceKeys.Title)"
+                          Required="true"
+                          RequiredError="Title is required"
+                          Class="mb-3" />
+
+            @* Description - Optional multi-line text *@
+            <MudTextField @bind-Value="_taskDto.Description"
+                          Label="@Localization.GetString(ResourceKeys.Description)"
+                          Lines="3"
+                          Class="mb-3" />
+
+            @* Priority dropdown *@
+            <MudSelect @bind-Value="_taskDto.Priority"
+                       Label="@Localization.GetString(ResourceKeys.Priority)"
+                       Required="true"
+                       Class="mb-3">
+                @foreach (Priority priority in Enum.GetValues(typeof(Priority)))
+                {
+                    <MudSelectItem Value="@priority">@priority.ToString()</MudSelectItem>
+                }
+            </MudSelect>
+
+            @* Status dropdown *@
+            <MudSelect @bind-Value="_taskDto.Status"
+                       Label="@Localization.GetString(ResourceKeys.Status)"
+                       Required="true"
+                       Class="mb-3">
+                @foreach (Models.Domain.Enums.TaskStatus status in Enum.GetValues(typeof(Models.Domain.Enums.TaskStatus)))
+                {
+                    <MudSelectItem Value="@status">@status.ToString()</MudSelectItem>
+                }
+            </MudSelect>
+
+            @* Category dropdown *@
+            <MudSelect @bind-Value="_taskDto.CategoryId"
+                       Label="@Localization.GetString(ResourceKeys.Category)"
+                       Required="true"
+                       Class="mb-3">
+                @foreach (var category in _categories)
+                {
+                    <MudSelectItem Value="@category.Id">@category.Name</MudSelectItem>
+                }
+            </MudSelect>
+
+            @* Assigned To dropdown - Optional *@
+            <MudSelect @bind-Value="_taskDto.AssignedToUserId"
+                       Label="@Localization.GetString(ResourceKeys.AssignedTo)"
+                       Clearable="true"
+                       Class="mb-3">
+                <MudSelectItem Value="@((int?)null)">
+                    @Localization.GetString(ResourceKeys.Unassigned)
+                </MudSelectItem>
+                @foreach (var user in _users)
+                {
+                    <MudSelectItem Value="@((int?)user.Id)">@user.FullName</MudSelectItem>
+                }
+            </MudSelect>
+
+            @* Due Date picker - Optional *@
+            <MudDatePicker @bind-Date="_dueDate"
+                           Label="@Localization.GetString(ResourceKeys.DueDate)"
+                           Clearable="true"
+                           Class="mb-3" />
+        </MudForm>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Cancel">
+            @Localization.GetString(ResourceKeys.Cancel)
+        </MudButton>
+        <MudButton Color="Color.Primary"
+                   Variant="Variant.Filled"
+                   OnClick="Save"
+                   Disabled="!_isValid">
+            @Localization.GetString(ResourceKeys.Save)
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+

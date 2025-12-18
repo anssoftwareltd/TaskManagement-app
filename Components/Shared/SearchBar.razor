@@ -1,0 +1,20 @@
+@inject ILocalizationService Localization
+
+@*
+    Search bar component with debouncing
+    Provides text input with search icon
+    Triggers search on Enter key or icon click
+    Debounces input to avoid excessive searches while typing
+*@
+
+<MudTextField @bind-Value="SearchTerm"
+              Label="@Localization.GetString(ResourceKeys.Search)"
+              Variant="Variant.Outlined"
+              Adornment="Adornment.End"
+              AdornmentIcon="@Icons.Material.Filled.Search"
+              OnAdornmentClick="OnSearch"
+              Immediate="false"
+              DebounceInterval="300"
+              Class="mb-4" />
+
+

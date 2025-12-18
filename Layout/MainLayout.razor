@@ -1,0 +1,75 @@
+@inherits LayoutComponentBase
+@inject AuthenticationState AuthState
+@inject ILocalizationService Localization
+@inject NavigationManager Navigation
+@implements IDisposable
+
+@*
+    Main application layout using MudBlazor components
+    Provides consistent structure across all pages:
+    - MudLayout: Responsive layout container
+    - MudAppBar: Top navigation bar
+    - MudDrawer: Collapsible side navigation
+    - MudMainContent: Main content area
+
+    Note: MudBlazor providers (MudThemeProvider, MudDialogProvider, MudSnackbarProvider)
+    are in App.razor at the root level.
+*@
+
+<MudLayout>
+    @* Top AppBar with title, language switcher, and user menu *@
+    <MudAppBar Elevation="1">
+        @* Menu toggle button for mobile *@
+        <MudIconButton Icon="@Icons.Material.Filled.Menu"
+                       Color="Color.Inherit"
+                       Edge="Edge.Start"
+                       OnClick="@ToggleDrawer" />
+
+        @* Application title *@
+        <MudText Typo="Typo.h6">@Localization.GetString(ResourceKeys.AppTitle)</MudText>
+
+        @* Spacer pushes items to the right *@
+        <MudSpacer />
+
+        @* Language switcher component *@
+        <LanguageSwitcher />
+
+        @* User menu (only shown when logged in) *@
+        @if (_currentUser != null)
+        {
+            <MudMenu Icon="@Icons.Material.Filled.AccountCircle"
+                     Color="Color.Inherit"
+                     AnchorOrigin="Origin.BottomRight"
+                     TransformOrigin="Origin.TopRight">
+                @* Display current user's name *@
+                <MudText Class="px-4 py-2">
+                    <strong>@_currentUser.FullName</strong><br />
+                    <small>@_currentUser.Role</small>
+                </MudText>
+                <MudDivider />
+                @* Switch user link (goes to login page) *@
+                <MudMenuItem Icon="@Icons.Material.Filled.SwapHoriz"
+                             OnClick="@(() => Navigation.NavigateTo("/login"))">
+                    @Localization.GetString(ResourceKeys.SwitchUser)
+                </MudMenuItem>
+            </MudMenu>
+        }
+    </MudAppBar>
+
+    @* Side navigation drawer *@
+    <MudDrawer @bind-Open="_drawerOpen"
+               Elevation="2"
+               ClipMode="DrawerClipMode.Always">
+        <NavMenu />
+    </MudDrawer>
+
+    @* Main content area where pages are rendered *@
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4 mb-4">
+            @* @Body is where the routed page content appears *@
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+

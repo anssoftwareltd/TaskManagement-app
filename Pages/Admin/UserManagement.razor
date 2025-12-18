@@ -1,0 +1,76 @@
+@page "/admin/users"
+@inject IUserService UserService
+@inject ILocalizationService Localization
+@inject AuthenticationState AuthState
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+@*
+    User management page for administrators
+    CRUD operations for user accounts
+    Administrator-only access
+*@
+
+<PageTitle>@Localization.GetString(ResourceKeys.UserManagement)</PageTitle>
+
+@if (!_isAdmin)
+{
+    <MudAlert Severity="Severity.Error">
+        @Localization.GetString(ResourceKeys.AccessDenied)
+    </MudAlert>
+}
+else
+{
+    <div class="d-flex justify-space-between align-center mb-4">
+        <MudText Typo="Typo.h4">@Localization.GetString(ResourceKeys.UserManagement)</MudText>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.PersonAdd"
+                   OnClick="OpenAddUserDialog">
+            @Localization.GetString(ResourceKeys.AddUser)
+        </MudButton>
+    </div>
+
+    <MudTable Items="@_users"
+              Hover="true"
+              Breakpoint="Breakpoint.Sm"
+              Loading="@_loading"
+              Elevation="2">
+        <HeaderContent>
+            <MudTh>@Localization.GetString(ResourceKeys.Username)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.FullName)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Email)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Role)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Status)</MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Username">@context.Username</MudTd>
+            <MudTd DataLabel="Full Name">@context.FullName</MudTd>
+            <MudTd DataLabel="Email">@context.Email</MudTd>
+            <MudTd DataLabel="Role">
+                <MudChip T="String" Size="Size.Small"
+                         Color="@(context.Role == UserRole.Administrator ? Color.Error : Color.Primary)">
+                    @context.Role
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Status">
+                <MudChip T="String" Size="Size.Small"
+                         Color="@(context.IsActive ? Color.Success : Color.Default)">
+                    @(context.IsActive ? Localization.GetString(ResourceKeys.Active) : Localization.GetString(ResourceKeys.Inactive))
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Actions">
+                <MudIconButton Icon="@Icons.Material.Filled.Edit"
+                               Size="Size.Small"
+                               OnClick="@(() => OpenEditUserDialog(context))" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                               Size="Size.Small"
+                               Color="Color.Error"
+                               OnClick="@(() => DeleteUser(context))" />
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+}
+
+

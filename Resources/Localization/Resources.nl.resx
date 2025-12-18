@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" msdata:Ordinal="5" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Taakbeheersysteem</value>
+  </data>
+  <data name="WelcomeBack" xml:space="preserve">
+    <value>Welkom terug</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="MyTasks" xml:space="preserve">
+    <value>Mijn Taken</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Beheer</value>
+  </data>
+  <data name="AllTasks" xml:space="preserve">
+    <value>Alle Taken</value>
+  </data>
+  <data name="UserManagement" xml:space="preserve">
+    <value>Gebruikersbeheer</value>
+  </data>
+  <data name="SwitchUser" xml:space="preserve">
+    <value>Wissel Gebruiker</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Uitloggen</value>
+  </data>
+  <data name="AddTask" xml:space="preserve">
+    <value>Taak Toevoegen</value>
+  </data>
+  <data name="EditTask" xml:space="preserve">
+    <value>Taak Bewerken</value>
+  </data>
+  <data name="DeleteTask" xml:space="preserve">
+    <value>Taak Verwijderen</value>
+  </data>
+  <data name="TaskDetails" xml:space="preserve">
+    <value>Taakdetails</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Beschrijving</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>Prioriteit</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Categorie</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>Vervaldatum</value>
+  </data>
+  <data name="AssignedTo" xml:space="preserve">
+    <value>Toegewezen Aan</value>
+  </data>
+  <data name="CreatedBy" xml:space="preserve">
+    <value>Aangemaakt Door</value>
+  </data>
+  <data name="CreatedDate" xml:space="preserve">
+    <value>Aanmaakdatum</value>
+  </data>
+  <data name="PriorityLow" xml:space="preserve">
+    <value>Laag</value>
+  </data>
+  <data name="PriorityMedium" xml:space="preserve">
+    <value>Gemiddeld</value>
+  </data>
+  <data name="PriorityHigh" xml:space="preserve">
+    <value>Hoog</value>
+  </data>
+  <data name="StatusNotStarted" xml:space="preserve">
+    <value>Niet Gestart</value>
+  </data>
+  <data name="StatusInProgress" xml:space="preserve">
+    <value>In Uitvoering</value>
+  </data>
+  <data name="StatusCompleted" xml:space="preserve">
+    <value>Voltooid</value>
+  </data>
+  <data name="StatusOnHold" xml:space="preserve">
+    <value>In de Wacht</value>
+  </data>
+  <data name="StatusCancelled" xml:space="preserve">
+    <value>Geannuleerd</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Bewerken</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Zoeken</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filteren</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Wissen</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Toepassen</value>
+  </data>
+  <data name="AddUser" xml:space="preserve">
+    <value>Gebruiker Toevoegen</value>
+  </data>
+  <data name="EditUser" xml:space="preserve">
+    <value>Gebruiker Bewerken</value>
+  </data>
+  <data name="DeleteUser" xml:space="preserve">
+    <value>Gebruiker Verwijderen</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Volledige Naam</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Actief</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactief</value>
+  </data>
+  <data name="RoleUser" xml:space="preserve">
+    <value>Gebruiker</value>
+  </data>
+  <data name="RoleAdministrator" xml:space="preserve">
+    <value>Beheerder</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>Weet u zeker dat u dit item wilt verwijderen?</value>
+  </data>
+  <data name="TaskCreatedSuccess" xml:space="preserve">
+    <value>Taak succesvol aangemaakt</value>
+  </data>
+  <data name="TaskUpdatedSuccess" xml:space="preserve">
+    <value>Taak succesvol bijgewerkt</value>
+  </data>
+  <data name="TaskDeletedSuccess" xml:space="preserve">
+    <value>Taak succesvol verwijderd</value>
+  </data>
+  <data name="UserCreatedSuccess" xml:space="preserve">
+    <value>Gebruiker succesvol aangemaakt</value>
+  </data>
+  <data name="UserUpdatedSuccess" xml:space="preserve">
+    <value>Gebruiker succesvol bijgewerkt</value>
+  </data>
+  <data name="UserDeletedSuccess" xml:space="preserve">
+    <value>Gebruiker succesvol verwijderd</value>
+  </data>
+  <data name="PleaseLogin" xml:space="preserve">
+    <value>Log in om door te gaan</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Toegang geweigerd. Beheerdersrechten vereist.</value>
+  </data>
+  <data name="NoTasksFound" xml:space="preserve">
+    <value>Geen taken gevonden</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Laden...</value>
+  </data>
+  <data name="TotalTasks" xml:space="preserve">
+    <value>Totaal Taken</value>
+  </data>
+  <data name="InProgressTasks" xml:space="preserve">
+    <value>In Uitvoering</value>
+  </data>
+  <data name="CompletedTasks" xml:space="preserve">
+    <value>Voltooid</value>
+  </data>
+  <data name="OverdueTasks" xml:space="preserve">
+    <value>Verlopen</value>
+  </data>
+  <data name="RecentTasks" xml:space="preserve">
+    <value>Recente Taken</value>
+  </data>
+  <data name="ViewAllTasks" xml:space="preserve">
+    <value>Bekijk Alle Taken</value>
+  </data>
+  <data name="NoDueDate" xml:space="preserve">
+    <value>Geen vervaldatum</value>
+  </data>
+  <data name="Unassigned" xml:space="preserve">
+    <value>Niet toegewezen</value>
+  </data>
+  <data name="FilterByStatus" xml:space="preserve">
+    <value>Filteren op Status</value>
+  </data>
+  <data name="FilterByPriority" xml:space="preserve">
+    <value>Filteren op Prioriteit</value>
+  </data>
+  <data name="ApplyFilters" xml:space="preserve">
+    <value>Filters Toepassen</value>
+  </data>
+  <data name="MockAuthentication" xml:space="preserve">
+    <value>Mock Authenticatie</value>
+  </data>
+  <data name="SelectUserToLogin" xml:space="preserve">
+    <value>Selecteer een gebruiker om in te loggen (geen wachtwoord vereist)</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Inloggen</value>
+  </data>
+</root>

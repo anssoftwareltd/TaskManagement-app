@@ -1,0 +1,93 @@
+@page "/admin/tasks"
+@inject ITaskService TaskService
+@inject ILocalizationService Localization
+@inject AuthenticationState AuthState
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+@*
+    Admin task list page
+    Shows ALL tasks from all users
+    Administrator-only access
+*@
+
+<PageTitle>@Localization.GetString(ResourceKeys.AllTasks)</PageTitle>
+
+@if (!_isAdmin)
+{
+    <MudAlert Severity="Severity.Error">
+        @Localization.GetString(ResourceKeys.AccessDenied)
+    </MudAlert>
+}
+else
+{
+    <div class="d-flex justify-space-between align-center mb-4">
+        <MudText Typo="Typo.h4">@Localization.GetString(ResourceKeys.AllTasks)</MudText>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.Add"
+                   OnClick="OpenAddTaskDialog">
+            @Localization.GetString(ResourceKeys.AddTask)
+        </MudButton>
+    </div>
+
+    <SearchBar SearchTerm="@_searchTerm"
+               SearchTermChanged="@((value) => _searchTerm = value)"
+               OnSearchTriggered="SearchTasks" />
+
+    <MudTable Items="@_filteredTasks"
+              Hover="true"
+              Breakpoint="Breakpoint.Sm"
+              Loading="@_loading"
+              Elevation="2">
+        <HeaderContent>
+            <MudTh>@Localization.GetString(ResourceKeys.Title)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.CreatedBy)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Category)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Priority)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.Status)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.DueDate)</MudTh>
+            <MudTh>@Localization.GetString(ResourceKeys.AssignedTo)</MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Title">@context.Title</MudTd>
+            <MudTd DataLabel="Created By">@context.CreatedBy?.FullName</MudTd>
+            <MudTd DataLabel="Category">
+                @if (context.Category != null)
+                {
+                    <MudChip T="String" Size="Size.Small" Style="@($"background-color: {context.Category.Color}; color: white;")">
+                        @context.Category.Name
+                    </MudChip>
+                }
+            </MudTd>
+            <MudTd DataLabel="Priority">
+                <MudChip T="String" Size="Size.Small" Color="@GetPriorityColor(context.Priority)">
+                    @context.Priority
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Status">
+                <MudChip T="String" Size="Size.Small" Color="@GetStatusColor(context.Status)">
+                    @context.Status
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Due Date">
+                @(context.DueDate?.ToString("MMM dd, yyyy") ?? Localization.GetString(ResourceKeys.NoDueDate))
+            </MudTd>
+            <MudTd DataLabel="Assigned To">
+                @(context.AssignedTo?.FullName ?? Localization.GetString(ResourceKeys.Unassigned))
+            </MudTd>
+            <MudTd DataLabel="Actions">
+                <MudIconButton Icon="@Icons.Material.Filled.Edit"
+                               Size="Size.Small"
+                               OnClick="@(() => OpenEditTaskDialog(context))" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                               Size="Size.Small"
+                               Color="Color.Error"
+                               OnClick="@(() => DeleteTask(context))" />
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+}
+
+
