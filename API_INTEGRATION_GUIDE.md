@@ -71,11 +71,11 @@ Handles user authentication with JWT tokens:
 Manages tasks via API endpoints:
 
 **Endpoints:**
-- `GET /api/Tasks` - Get all tasks
-- `GET /api/Tasks/{id}` - Get task by ID
-- `POST /api/Tasks` - Create new task
-- `PUT /api/Tasks/{id}` - Update task
-- `DELETE /api/Tasks/{id}` - Delete task (soft delete)
+- `GET /api/Task` - Get all tasks
+- `GET /api/Task/{id}` - Get task by ID
+- `POST /api/Task` - Create new task
+- `PUT /api/Task/{id}` - Update task
+- `DELETE /api/Task/{id}` - Delete task (soft delete)
 
 **Features:**
 - Automatic filtering based on user permissions
@@ -88,11 +88,11 @@ Manages tasks via API endpoints:
 Manages users via API endpoints (Admin only):
 
 **Endpoints:**
-- `GET /api/Users` - Get all users
-- `GET /api/Users/{id}` - Get user by ID
-- `POST /api/Users` - Create new user
-- `PUT /api/Users/{id}` - Update user
-- `DELETE /api/Users/{id}` - Delete user (soft delete)
+- `GET /api/User` - Get all users
+- `GET /api/User/{id}` - Get user by ID
+- `POST /api/User` - Create new user
+- `PUT /api/User/{id}` - Update user
+- `DELETE /api/User/{id}` - Delete user (soft delete)
 
 ## Authentication Flow
 

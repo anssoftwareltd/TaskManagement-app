@@ -763,21 +763,21 @@ builder.Services.AddHttpClient("API")
 The backend API should provide these endpoints:
 
 #### Tasks
-- `GET /api/tasks` - Get all tasks
-- `GET /api/tasks/{id}` - Get task by ID
-- `GET /api/tasks/user/{userId}` - Get tasks for user
-- `GET /api/tasks/assigned/{userId}` - Get tasks assigned to user
-- `GET /api/tasks/search?term={searchTerm}&userId={userId}` - Search tasks
-- `POST /api/tasks` - Create task (body: TaskDto)
-- `PUT /api/tasks/{id}` - Update task (body: TaskDto)
-- `DELETE /api/tasks/{id}` - Delete task
+- `GET /api/task` - Get all tasks
+- `GET /api/task/{id}` - Get task by ID
+- `GET /api/task/user/{userId}` - Get tasks for user
+- `GET /api/task/assigned/{userId}` - Get tasks assigned to user
+- `GET /api/task/search?term={searchTerm}&userId={userId}` - Search tasks
+- `POST /api/task` - Create task (body: TaskDto)
+- `PUT /api/task/{id}` - Update task (body: TaskDto)
+- `DELETE /api/task/{id}` - Delete task
 
 #### Users
-- `GET /api/users` - Get all users
-- `GET /api/users/{id}` - Get user by ID
-- `POST /api/users` - Create user (body: UserDto)
-- `PUT /api/users/{id}` - Update user (body: UserDto)
-- `DELETE /api/users/{id}` - Delete user
+- `GET /api/user` - Get all users
+- `GET /api/user/{id}` - Get user by ID
+- `POST /api/user` - Create user (body: UserDto)
+- `PUT /api/user/{id}` - Update user (body: UserDto)
+- `DELETE /api/user/{id}` - Delete user
 
 #### Categories
 - `GET /api/categories` - Get all categories

@@ -70,7 +70,7 @@ public class ApiTaskService : ITaskService
             var query = HttpUtility.ParseQueryString(string.Empty);
             query["search"] = searchTerm;
 
-            var response = await _httpClient.GetAsync($"api/Tasks?{query}");
+            var response = await _httpClient.GetAsync($"api/Task?{query}");
 
             if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
             {
@@ -106,7 +106,7 @@ public class ApiTaskService : ITaskService
     {
         try
         {
-            var response = await _httpClient.GetAsync($"api/Tasks/{id}");
+            var response = await _httpClient.GetAsync($"api/Task/{id}");
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
@@ -150,7 +150,7 @@ public class ApiTaskService : ITaskService
                 DueDate = taskDto.DueDate
             };
 
-            var response = await _httpClient.PostAsJsonAsync("api/Tasks", request);
+            var response = await _httpClient.PostAsJsonAsync("api/Task", request);
 
             if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
             {
@@ -194,7 +194,7 @@ public class ApiTaskService : ITaskService
                 DueDate = taskDto.DueDate
             };
 
-            var response = await _httpClient.PutAsJsonAsync($"api/Tasks/{id}", request);
+            var response = await _httpClient.PutAsJsonAsync($"api/Task/{id}", request);
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
@@ -233,7 +233,7 @@ public class ApiTaskService : ITaskService
     {
         try
         {
-            var response = await _httpClient.DeleteAsync($"api/Tasks/{id}");
+            var response = await _httpClient.DeleteAsync($"api/Task/{id}");
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {

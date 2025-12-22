@@ -20,7 +20,7 @@ public interface IDataService
     /// <returns>List of entities of type T</returns>
     /// <example>
     /// Current: LoadDataAsync&lt;User&gt;("users.json") -> reads wwwroot/sample-data/users.json
-    /// Future:  LoadDataAsync&lt;User&gt;("users") -> GET api/users
+    /// Future:  LoadDataAsync&lt;User&gt;("users") -> GET api/user
     /// </example>
     Task<List<T>> LoadDataAsync<T>(string filename);
 

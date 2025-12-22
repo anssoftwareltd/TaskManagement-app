@@ -66,7 +66,7 @@ public class ApiUserService : IUserService
             Role = userDto.Role == UserRole.Administrator ? "Admin" : "User"
         };
 
-        var response = await _httpClient.PostAsJsonAsync("api/Users", request);
+        var response = await _httpClient.PostAsJsonAsync("api/User", request);
         response.EnsureSuccessStatusCode();
 
         var apiUser = await response.Content.ReadFromJsonAsync<UserResponse>();
@@ -89,7 +89,7 @@ public class ApiUserService : IUserService
             IsActive = userDto.IsActive
         };
 
-        var response = await _httpClient.PutAsJsonAsync($"api/Users/{id}", request);
+        var response = await _httpClient.PutAsJsonAsync($"api/User/{id}", request);
         response.EnsureSuccessStatusCode();
 
         // Fetch the updated user
